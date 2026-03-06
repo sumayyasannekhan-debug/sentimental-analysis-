@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results - {{ keyword }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Results for: "{{ keyword }}"</h1>
+    <a href="/">← Search Again</a>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="card green">✅ Positive<br><b>{{ pos }}</b></div>
+        <div class="card red">❌ Negative<br><b>{{ neg }}</b></div>
+        <div class="card gray">😐 Neutral<br><b>{{ neu }}</b></div>
+        <div class="card blue">📊 Total<br><b>{{ total }}</b></div>
+    </div>
+
+    <!-- Pie Chart -->
+    <h2>Sentiment Distribution</h2>
+    <div id="pie"></div>
+
+    <!-- Bar Chart -->
+    <h2>Sentiment Over Time</h2>
+    <div id="bar"></div>
+
+    <!-- Word Cloud -->
+    <h2>Word Cloud</h2>
+    <img src="data:image/png;base64,{{ wc_image }}" width="100%">
+
+    <!-- Sample Posts -->
+    <h2>Sample Posts</h2>
+    <div class="posts-grid">
+        {% for post in posts %}
+        <div class="post-card">
+
+            <!-- Thumbnail Image -->
+            {% if post.image and post.image != 'self' and post.image != 'default' and post.image != 'nsfw' %}
+            <img src="{{ post.image }}" alt="thumbnail" class="post-thumb">
+            {% else %}
+            <div class="post-thumb-placeholder">📝</div>
+            {% endif %}
+
+            <!-- Post Info -->
+            <div class="post-info">
+                <p class="post-title">{{ post.title }}</p>
+                <div class="post-meta">
+                    <span>r/{{ post.subreddit }}</span>
+                    <span class="badge {{ post.sentiment | lower }}">{{ post.sentiment }}</span>
+                    <span>Polarity: {{ "%.2f"|format(post.polarity) }}</span>
+                </div>
+                <a href="https://www.reddit.com/search/?q={{ post.title[:50] }}" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="view-btn">
+                    View Full Post on Reddit →
+                </a>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<script>
+    var pie = {{ pie_json | safe }};
+    var bar = {{ bar_json | safe }};
+    Plotly.newPlot('pie', pie.data, pie.layout);
+    Plotly.newPlot('bar', bar.data, bar.layout);
+</script>
+</body>
+</html>

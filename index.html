@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reddit Sentiment Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Reddit Sentiment Analyzer</h1>
+        <p>Enter a keyword to analyze public sentiment on Reddit</p>
+
+        <form action="/analyze" method="POST">
+            <input type="text" name="keyword" placeholder="e.g. Artificial Intelligence" required>
+            <select name="limit">
+                <option value="25">25 posts</option>
+                <option value="50" selected>50 posts</option>
+                <option value="100">100 posts</option>
+            </select>
+            <button type="submit">Analyze 🚀</button>
+        </form>
+    </div>
+</body>
+</html>
